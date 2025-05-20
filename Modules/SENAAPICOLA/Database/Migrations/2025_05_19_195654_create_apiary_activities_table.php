@@ -17,7 +17,7 @@ class CreateApiaryActivitiesTable extends Migration
             $table->id();
             $table->date('date');
             $table->foreignId('apiary_id')->constrained('apiaries')->onDelete('cascade');
-            $table->string('user_nickname', 100);
+            $table->string('user_nickname', 100)->nullable();
             $table->string('role', 20);
             $table->string('activity', 255);
             $table->timestamps();
