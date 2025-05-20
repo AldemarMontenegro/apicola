@@ -230,7 +230,7 @@
 
                         <li class="nav-item has-treeview">
                             <a href="#" class="nav-link">
-                                <i class="nav-icon fas fa-user-plus text-success"></i>
+                                <i class="nav-icon fas fa-user-plus text-success"></i><!-- Alternativa para Agregar usuarios -->
                                 <p>
                                     Agregar Usuario
                                     <i class="right fas fa-angle-left"></i>
@@ -254,9 +254,9 @@
 
                         <li class="nav-item has-treeview">
                             <a href="#" class="nav-link">
-                                <i class="nav-icon fas fa-clipboard-check text-info"></i>
+                                <i class="nav-icon fas fa-clipboard-check text-info"></i><!-- Alternativa para Seguimientos -->
                                 <p>
-                                    Seguimiento
+                                    Seguimientos
                                     <i class="right fas fa-angle-left"></i>
                                 </p>
                             </a>
@@ -275,6 +275,31 @@
                                 </li>
                             </ul>
                         </li>
+
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-tasks text-info"></i> <!-- Ícono más representativo de Actividades -->
+                                <p>
+                                    Actividades
+                                    <i class="right fas fa-angle-left"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="#" class="nav-link">
+                                        <i class="fas fa-clipboard-list nav-icon text-success"></i> 
+                                        <p>Registro</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="#" class="nav-link">
+                                        <i class="fas fa-list-alt nav-icon text-primary"></i>
+                                        <p>Listado</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
                     </ul>
                 </nav>
             </div>
