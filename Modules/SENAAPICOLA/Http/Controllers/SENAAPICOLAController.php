@@ -17,6 +17,8 @@ class SENAAPICOLAController extends Controller
         return view('senaapicola::index');
     }
 
+
+
     public function welcome()
     {
         return view('senaapicola::welcome');
