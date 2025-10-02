@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,5 +26,9 @@ class AppServiceProvider extends ServiceProvider
 {
     // Agrega esta línea para registrar el namespace de vistas
     view()->addNamespace('senaapicola', base_path('Modules/SENAAPICOLA/Resources/views'));
+    Paginator::useBootstrap();
 }
+
+
 }
+

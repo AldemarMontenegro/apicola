@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="icon" href="{{ asset('images/Favicon2.png')}}" type="image/x-icon">
-    <title>Gestion de Unidad Apicola</title>
+    <title>Gestion de Unidad Apicola - Pasante</title>
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="{{ asset('AdminLTE/https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback') }}">
     <!-- Font Awesome -->
@@ -20,6 +20,9 @@
 
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Sección para estilos personalizados -->
+    @yield('styles')
     <style>
         :root {
             --sena-green: #39B54A;
@@ -130,10 +133,9 @@
                         <span class="font-weight-bold text-white">BIENVENIDO PASANTE</span>
                     </a>
                     <div class="dropdown-menu dropdown-menu-right">
-                        <a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                        <a class="dropdown-item" href="{{ route('senaapicola.logout') }}">
                             <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
                         </a>
-
                     </div>
                 </li>
             </ul>
@@ -142,40 +144,61 @@
 
         <aside class="main-sidebar sidebar-light-primary elevation-4">
             <!-- Brand Logo -->
-            <a href="#" class="brand-link">
+            <a class="brand-link d-flex align-items-center">
+                <img src="{{ asset('images/sena.png') }}" alt="Logo SENA" style="height: 35px; margin-right: 10px;">
                 <span class="brand-text font-weight-light">SenaApicola</span>
             </a>
+
 
             <div class="sidebar">
                 <nav class="mt-2">
                     <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
                         <li class="nav-item">
-                            <a href="#" class="nav-link">
+                            <a href="{{ route('senaapicola.intern.dashboard') }}" class="nav-link">
                                 <i class="nav-icon fas fa-home text-success"></i>
                                 <p>Inicio</p>
                             </a>
                         </li>
 
-                        
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-archway text-warning"></i>
+                                <p>
+                                    Apiario
+                                    <i class="right fas fa-angle-left"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                
+                                <li class="nav-item">
+                                    <a href="{{ route('senaapicola.intern.apiaries.index') }}" class="nav-link">
+                                        <i class="fas fa-list-ul nav-icon text-primary"></i>
+                                        <p>Apiarios</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+
                         <li class="nav-item has-treeview">
                             <a href="#" class="nav-link">
                                 <i class="nav-icon fas fa-boxes text-warning"></i> <!-- Alternativa para Colmena -->
                                 <p>
-                                    Colmena
+                                    Colmenas
                                     <i class="right fas fa-angle-left"></i>
                                 </p>
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link">
-                                        <i class="fas fa-plus-circle nav-icon text-info"></i>
-                                        <p>Ingreso</p>
+                                    <a href="{{ route('senaapicola.intern.hives.create') }}" class="nav-link">
+                                        <i class="fas fa-plus-circle nav-icon text-success"></i>
+                                        <p>Nueva Colmena</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link">
+                                    <a href="{{ route('senaapicola.intern.hives.index') }}" class="nav-link">
                                         <i class="fas fa-list-ul nav-icon text-primary"></i>
-                                        <p>Listas</p>
+                                        <p>Lista de Colmenas</p>
                                     </a>
                                 </li>
                             </ul>
@@ -183,7 +206,7 @@
 
                         <li class="nav-item has-treeview">
                             <a href="#" class="nav-link">
-                                <i class="nav-icon fas fa-wine-bottle text-warning"></i> <!-- Alternativa para Producción -->
+                                <i class="nav-icon fas fa-wine-bottle text-warning"></i>
                                 <p>
                                     Producción
                                     <i class="right fas fa-angle-left"></i>
@@ -191,21 +214,32 @@
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link">
+                                    <a href="{{ route('senaapicola.intern.productions.create') }}" class="nav-link">
                                         <i class="fas fa-plus-circle nav-icon text-info"></i>
-                                        <p>Ingreso</p>
+                                        <p>Registro de Entrada</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link">
+                                    <a href="{{ route('senaapicola.intern.productions.create_exit') }}" class="nav-link">
+                                        <i class="fas fa-minus-circle nav-icon text-warning"></i>
+                                        <p>Registro de Salida</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('senaapicola.intern.productions.index') }}" class="nav-link">
                                         <i class="fas fa-list-ul nav-icon text-primary"></i>
-                                        <p>Listas</p>
+                                        <p>Producciones</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('senaapicola.intern.movements.index') }}" class="nav-link">
+                                        <i class="fas fa-arrows-alt nav-icon text-success"></i>
+                                        <p>Movimientos</p>
                                     </a>
                                 </li>
                             </ul>
                         </li>
 
-                        
                         <li class="nav-item has-treeview">
                             <a href="#" class="nav-link">
                                 <i class="nav-icon fas fa-clipboard-check text-info"></i><!-- Alternativa para Seguimientos -->
@@ -216,15 +250,15 @@
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link">
-                                        <i class="fas fa-edit nav-icon text-info"></i>
-                                        <p>Registro</p>
+                                    <a href="{{ route('senaapicola.intern.monitorings.create') }}" class="nav-link">
+                                        <i class="fas fa-plus-circle nav-icon text-success"></i>
+                                        <p>Nuevo Seguimiento</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="#" class="nav-link">
-                                        <i class="fas fa-chart-line nav-icon text-primary"></i>
-                                        <p>Reportes</p>
+                                    <a href="{{ route('senaapicola.intern.monitorings.index') }}" class="nav-link">
+                                        <i class="fas fa-list-ul nav-icon text-primary"></i>
+                                        <p>Lista de Seguimientos</p>
                                     </a>
                                 </li>
                             </ul>
@@ -232,7 +266,26 @@
 
                         <li class="nav-item has-treeview">
                             <a href="#" class="nav-link">
-                                <i class="nav-icon fas fa-tasks text-info"></i> <!-- Ícono más representativo de Actividades -->
+                                <i class="nav-icon fas fa-map-marker-alt text-danger"></i>
+                                <p>
+                                    Ubicación
+                                    <i class="right fas fa-angle-left"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="{{ route('senaapicola.intern.ubicacion') }}" class="nav-link">
+                                        <i class="fas fa-map nav-icon text-info"></i>
+                                        <p>Mapa de Apiarios</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!--  
+                        <li class="nav-item has-treeview">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-tasks text-info"></i>  
                                 <p>
                                     Actividades
                                     <i class="right fas fa-angle-left"></i>
@@ -241,31 +294,26 @@
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
                                     <a href="#" class="nav-link">
-                                        <i class="fas fa-clipboard-list nav-icon text-success"></i> 
-                                        <p>Registro</p>
+                                        <i class="fas fa-clipboard-list nav-icon text-success"></i>
+                                        <p>Registrar Actividad</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
                                     <a href="#" class="nav-link">
                                         <i class="fas fa-list-alt nav-icon text-primary"></i>
-                                        <p>Listado</p>
+                                        <p>Actividades</p>
                                     </a>
                                 </li>
                             </ul>
-                        </li>
-
+                        </li> -->
                     </ul>
                 </nav>
             </div>
         </aside>
 
         <div class="content-wrapper">
-            <H2>Bienvenido PASANTE</H2>
-            <br>
-            <h4>Funciones del apartado de Pasanter:</h4>
-            <br>
-            <h5>Este módulo permite al Pasante......
-            </h5>
+            @yield('content')
+
         </div>
 
         <!-- Control Sidebar -->
@@ -279,9 +327,8 @@
                     <a href="#" style="color: white;">SenaApicola - SENA</a>.
                 </strong>
                 Todos los derechos reservados.
-                <div class="float-right d-none d-sm-inline-block">
-                    <b>Versión</b> 1.0.0
-                </div>
+                <br>
+                <b>Versión</b> 1.0.0
             </footer>
         </center>
 
@@ -313,6 +360,9 @@
     <script src="{{ asset('AdminLTE/dist/js/demo.js') }}"></script>
     <!-- AdminLTE dashboard demo -->
     <script src="{{ asset('AdminLTE/dist/js/pages/dashboard2.js') }}"></script>
+    
+    <!-- Sección para scripts personalizados -->
+    @yield('scripts')
 </body>
 
 </html>

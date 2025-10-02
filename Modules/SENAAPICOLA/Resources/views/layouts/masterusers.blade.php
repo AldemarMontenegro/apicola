@@ -215,7 +215,7 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand" href="http://127.0.0.1:8000/">
                 <span>Sena</span>Apicola
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -224,93 +224,261 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#">Inicio</a>
+                        <a class="nav-link @if (Route::is('senaapicola.welcome')) active @endif" href="{{ route('senaapicola.welcome') }}">Inicio</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Infórmate</a>
+                        <a class="nav-link @if (Route::is('senaapicola.informate')) active @endif" href="{{ route('senaapicola.informate') }}">Infórmate</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Conócenos</a>
+                        <a class="nav-link @if (Route::is('senaapicola.conocenos')) active @endif" href="{{ route('senaapicola.conocenos') }}">Conócenos</a>
                     </li>
-                    @if(Auth::check() && checkRol('senaapicola.admin'))
-                    <li class="nav-item">
-                        <a href="{{ route('senaapicola.admin.welcome') }}" class="nav-link @if (Route::is('senaapicola.admin.*')) active @endif">Administrador</a>
-                    </li>
-                @endif
-                @if(Auth::check() && checkRol('senaapicola.intern'))
-                    <li class="nav-item">
-                        <a href="{{ route('senaapicola.intern.panelpas') }}" class="nav-link @if (Route::is('senaapicola.intern.*')) active @endif">Pasante</a>
-                    </li>
-                @endif
                 </ul>
-                <div class="d-flex">
-                    <a href="{{ route('login') }}" class="btn btn-primary me-2">Iniciar Sesión</a>
-                </div>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/imgapico/Manual_de_Usuario_SENAAPICOLA.pdf" target="_blank" title="Abrir Manual de Usuario">
+                            <i class="fas fa-book-open me-1"></i>Manual de Usuario
+                        </a>
+                    </li>
+                </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="container">
-            <h1 class="hero-title">Gestión Inteligente para tu Producción Apícola</h1>
-            <p class="hero-subtitle">Optimiza el manejo de tus colmenas, producción de miel y análisis de datos con nuestra plataforma especializada para apicultores modernos.</p>
-            <div class="mt-4">
-                <a href="#" class="btn btn-primary btn-lg me-2">Ver Demo</a>
-                <a href="#" class="btn btn-outline-light btn-lg">Más Información</a>
+    <!-- Contenido dinámico -->
+    @hasSection('content')
+        @yield('content')
+    @else
+        <!-- Hero Section Personalizada -->
+        <section class="hero-section">
+            <div class="container">
+                <h1 class="hero-title">🐝 Bienvenido a SENAAPICOLA</h1>
+                <p class="hero-subtitle">Sistema Integral de Gestión Apícola del SENA. Optimiza tu producción, gestiona tus colmenas y toma decisiones basadas en datos reales.</p>
+                <div class="mt-4">
+                    @if(Auth::check())
+                        @if(checkRol('senaapicola.admin'))
+                            <a href="{{ route('senaapicola.admin.welcome') }}" class="btn btn-primary btn-lg me-2">
+                                <i class="fas fa-cogs me-2"></i>Panel Administrativo
+                            </a>
+                        @elseif(checkRol('senaapicola.intern'))
+                            <a href="{{ route('senaapicola.intern.dashboard') }}" class="btn btn-primary btn-lg me-2">
+                                <i class="fas fa-user-graduate me-2"></i>Panel de Pasante
+                            </a>
+                        @endif
+                    @else
+                        <a href="{{ route('login') }}" class="btn btn-primary btn-lg me-2">
+                            <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                        </a>
+                    @endif
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Features Section -->
+        <!-- Features Section -->
+        <section class="py-5" style="background-color: #FFF9E6;">
+            <div class="honeycomb-bg"></div>
+            <div class="container py-5">
+                <h2 class="text-center section-title">Características Principales</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            
+                            <h3>Gestión de Apiarios</h3>
+                            <p>Registro completo de apiarios con ubicación geográfica precisa (latitud y longitud), nombre, y seguimiento detallado de cada unidad productiva.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            
+                            <h3>Control de Colmenas</h3>
+                            <p>Administración individual de colmenas asociadas a apiarios, incluyendo identificación única.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            
+                            <h3>Monitoreo de Producción</h3>
+                            <p>Seguimiento detallado de entradas y salidas de productos apícolas (miel, polen, propóleos), con fechas, cantidades y destinos específicos.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            
+                            <h3>Ubicación Geográfica</h3>
+                            <p>Visualización en mapa interactivo de todos los apiarios registrados, permitiendo planificación de rutas y análisis de distribución territorial.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            
+                            <h3>Reportes y Análisis</h3>
+                            <p>Generación automática de reportes en PDF para apiarios, colmenas, producción y movimientos, con análisis de tendencias y estadísticas.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            
+                            <h3>Gestión de Usuarios</h3>
+                            <p>Sistema de roles diferenciados: administradores (instructores) y pasantes, cada uno con permisos específicos según su función en el sistema.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Estadísticas Rápidas -->
+        <section class="py-5" style="background-color: #FFF9E6;">
+            <div class="honeycomb-bg"></div>
+            <div class="container py-5">
+                <h2 class="text-center section-title">📊 Estadísticas del Sistema</h2>
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="feature-card text-center">
+                            
+                            <h3 class="text-primary">{{ \Modules\SENAAPICOLA\Entities\Apiary::count() ?? 0 }}</h3>
+                            <p class="mb-0">Apiarios Registrados</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="feature-card text-center">
+                            
+                            <h3 class="text-success">{{ \Modules\SENAAPICOLA\Entities\Hive::count() ?? 0 }}</h3>
+                            <p class="mb-0">Colmenas Registradas</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="feature-card text-center">
+                            
+                            <h3 class="text-warning">{{ \Modules\SENAAPICOLA\Entities\ProductionMonitoring::count() ?? 0 }}</h3>
+                            <p class="mb-0">Registros de Producción</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="feature-card text-center">
+                            
+                            <h3 class="text-info">{{ \App\Models\User::whereHas('roles', function($q) { $q->where('slug', 'like', 'senaapicola.%'); })->count() ?? 0 }}</h3>
+                            <p class="mb-0">Usuarios Registrados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="py-5 bg-white">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="section-title">Sobre Nuestro Sistema</h2>
+                        <h5>El sistema SENA APÍCOLA es una aplicación web desarrollada en Laravel 8 con base de datos MySQL, orientada a la gestión integral de inventarios de la producción de la unidad apícola del SENA. Surge como un módulo complementario del SICEFA, permitiendo a instructores y pasantes administrar la producción, movimientos, reportes y seguimiento de apiarios y colmenas de manera eficiente, segura y escalable.
+                        </h5>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Apicultura" class="img-fluid rounded shadow">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Accesos Rápidos -->
+            <section class="py-5" style="background-color: #FFF9E6;">
+                <div class="honeycomb-bg"></div>
+                <div class="container py-5">
+                    <h2 class="text-center section-title">🚀 Accesos Rápidos</h2>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="feature-card text-center h-100">
+                                <div class="feature-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <h3>📍 Ubicación de Apiarios</h3>
+                                <p>Visualiza en un mapa interactivo la ubicación exacta de todos tus apiarios registrados.</p>
+                                @if(Auth::check())
+                                    @if(checkRol('senaapicola.admin'))
+                                        <a href="{{ route('senaapicola.admin.ubicacion') }}" class="btn btn-primary mt-3">
+                                            <i class="fas fa-map me-2"></i>Ver Mapa
+                                        </a>
+                                    @elseif(checkRol('senaapicola.intern'))
+                                        <a href="{{ route('senaapicola.intern.ubicacion') }}" class="btn btn-primary mt-3">
+                                            <i class="fas fa-map me-2"></i>Ver Mapa
+                                        </a>
+                                    @endif
+                                @else
+                                    <a href="{{ route('login') }}" class="btn btn-outline-secondary mt-3">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                                    </a>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="feature-card text-center h-100">
+                                <div class="feature-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3>📈 Reportes y Análisis</h3>
+                                <p>Genera reportes detallados de producción, seguimientos y análisis de tendencias.</p>
+                                @if(Auth::check())
+                                    @if(checkRol('senaapicola.admin'))
+                                        <a href="{{ route('senaapicola.admin.apiaries.report') }}" class="btn btn-primary mt-3">
+                                            <i class="fas fa-file-pdf me-2"></i>Generar Reporte de Apiarios
+                                        </a>
+                                    @elseif(checkRol('senaapicola.intern'))
+                                        <a href="{{ route('senaapicola.intern.dashboard') }}" class="btn btn-primary mt-3">
+                                            <i class="fas fa-chart-bar me-2"></i>Ver Dashboard
+                                        </a>
+                                    @endif
+                                @else
+                                    <a href="{{ route('login') }}" class="btn btn-outline-secondary mt-3">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                                    </a>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="feature-card text-center h-100">
+                                <div class="feature-icon">
+                                    <i class="fas fa-book-open"></i>
+                                </div>
+                                <h3>📚 Información y Recursos</h3>
+                                <p>Accede a guías, manuales y recursos educativos sobre apicultura moderna.</p>
+                                <a href="{{ route('senaapicola.informate') }}" class="btn btn-primary mt-3">
+                                    <i class="fas fa-info-circle me-2"></i>Infórmate
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    @endif
+
+    <!-- Sección de Novedades del Sistema -->
     <section class="py-5" style="background-color: #FFF9E6;">
         <div class="honeycomb-bg"></div>
         <div class="container py-5">
-            <h2 class="text-center section-title">Características Principales</h2>
+            <h2 class="text-center section-title">🆕 Novedades del Sistema</h2>
             <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-bee"></i>
-                        </div>
-                        <h3>Manejo de Colmenas</h3>
-                        <p>Registro detallado de cada colmena, incluyendo ubicación, producción, salud y tratamientos aplicados.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-honey-pot"></i>
-                        </div>
-                        <h3>Control de Producción</h3>
-                        <p>Seguimiento preciso de la producción de miel, polen, propóleos y otros productos de la colmena.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <h3>Análisis y Reportes</h3>
-                        <p>Generación de reportes personalizados y análisis de tendencias para mejorar tu producción.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="py-5 bg-white">
-        <div class="container py-5">
-            <div class="row align-items-center">
                 <div class="col-lg-6">
-                    <h2 class="section-title">Sobre Nuestro Sistema</h2>
-                    <p>HiveMaster es una solución integral desarrollada por expertos en apicultura y tecnología, diseñada para simplificar y optimizar la gestión de tu unidad apícola.</p>
-                    <p>Nuestra plataforma combina años de experiencia en el campo con las últimas tecnologías para ofrecerte herramientas que realmente necesitas.</p>
-                    <a href="#" class="btn btn-primary mt-3">Conoce más</a>
+                    <div class="feature-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="feature-icon me-3">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h4 class="mb-0">Nuevo Módulo de Ubicación</h4>
+                        </div>
+                        <p>Ahora puedes visualizar todos tus apiarios en un mapa interactivo con coordenadas precisas. Perfecto para planificar rutas y monitorear ubicaciones.</p>
+                        <span class="badge bg-success">Nuevo</span>
+                    </div>
                 </div>
                 <div class="col-lg-6">
-                    <img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Apicultura" class="img-fluid rounded shadow">
+                    <div class="feature-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="feature-icon me-3">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h4 class="mb-0">Diseño Responsive</h4>
+                        </div>
+                        <p>El sistema se adapta perfectamente a todos los dispositivos. Accede desde tu computadora, tablet o smartphone sin problemas.</p>
+                        <span class="badge bg-info">Mejorado</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -336,9 +504,9 @@
                     <div class="footer-links">
                         <h5>Enlaces</h5>
                         <ul>
-                            <li><a href="#">Inicio</a></li>
-                            <li><a href="#">Infórmate</a></li>
-                            <li><a href="#">Conócenos</a></li>
+                            <li><a href="{{ route('senaapicola.welcome') }}">Inicio</a></li>
+                            <li><a href="{{ route('senaapicola.informate') }}">Infórmate</a></li>
+                            <li><a href="{{ route('senaapicola.conocenos') }}">Conócenos</a></li>
                         </ul>
                     </div>
                 </div>

@@ -49,6 +49,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         Route::middleware('web')
             ->namespace($this->moduleNamespace)
+            ->prefix('senaapicola')
             ->group(module_path('SENAAPICOLA', '/Routes/web.php'));
     }
 

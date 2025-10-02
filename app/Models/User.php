@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -14,9 +15,12 @@ use OwenIt\Auditing\Contracts\Auditable;
 use App\Models\Traits\UserTrait;
 use Illuminate\Support\Facades\Hash;
 
+
+
 class User extends Authenticatable implements Auditable
 {
 
+    
     use SoftDeletes, // Borrado suave
         HasApiTokens, // Trait que permite la autenticación del usuario a través de tokens API.
         Notifiable, // Trait que permite el envío de notificaciones a través de diferentes canales, como correo electrónico, SMS y notificaciones push.
